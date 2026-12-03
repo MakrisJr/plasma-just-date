@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 MakrisJr
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+
+  <group name="Appearance">
+    <entry name="displayStyle" type="Int">
+      <label>How the date is drawn on the panel: 0 one line of text, 1 two lines of text, 2 calendar page, 3 calendar page with text, 4 icon with text.</label>
+      <default>0</default>
+    </entry>
+    <entry name="dateFormat" type="String">
+      <label>Format of the one-line text: shortDate, longDate, isoDate or custom.</label>
+      <default>longDate</default>
+    </entry>
+    <entry name="customDateFormat" type="String">
+      <label>Custom Qt date format for the one-line text.</label>
+      <default>ddd d MMM</default>
+    </entry>
+    <entry name="topLineFormat" type="String">
+      <label>Qt date format for the top line in two-line style.</label>
+      <default>dddd</default>
+    </entry>
+    <entry name="bottomLineFormat" type="String">
+      <label>Qt date format for the bottom line in two-line style.</label>
+      <default>d MMMM</default>
+    </entry>
+    <entry name="iconName" type="String">
+      <label>Icon shown in the icon with text style.</label>
+      <default>office-calendar</default>
+    </entry>
+    <entry name="textScale" type="Int">
+      <label>Text size relative to the automatic size, in percent.</label>
+      <default>100</default>
+      <min>50</min>
+      <max>160</max>
+    </entry>
+    <entry name="useCustomFont" type="Bool">
+      <label>Use fontFamily instead of the Plasma default font.</label>
+      <default>false</default>
+    </entry>
+    <entry name="fontFamily" type="String">
+      <label>Font family used when useCustomFont is set.</label>
+      <default></default>
+    </entry>
+    <entry name="boldText" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="italicText" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="useCustomTextColor" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="textColor" type="Color">
+      <default>#ffffff</default>
+    </entry>
+    <entry name="useCustomAccentColor" type="Bool">
+      <label>Use accentColor instead of the theme highlight for the calendar page and the event dot.</label>
+      <default>false</default>
+    </entry>
+    <entry name="accentColor" type="Color">
+      <default>#e5383b</default>
+    </entry>
+    <entry name="showEventIndicator" type="Bool">
+      <label>Show a dot on the panel when today has events.</label>
+      <default>true</default>
+    </entry>
+  </group>
+
+  <group name="Calendar">
+    <entry name="showWeekNumbers" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="firstDayOfWeek" type="Int">
+      <label>-1 follows the region, 0 is Sunday, 1 is Monday, etc.</label>
+      <default>-1</default>
+    </entry>
+    <entry name="enabledCalendarPlugins" type="StringList">
+      <label>Calendar event plugins that supply events.</label>
+      <default>holidaysevents,pimevents</default>
+    </entry>
+    <entry name="pin" type="Bool">
+      <label>Keep the popup open when another window is activated.</label>
+      <default>false</default>
+    </entry>
+  </group>
+</kcfg>

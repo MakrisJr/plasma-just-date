@@ -1,0 +1,78 @@
+# Just Date
+
+A KDE Plasma 6 widget that shows **today's date on the panel, without a clock**.
+Clicking it opens the same calendar and events popup as Plasma's Digital Clock.
+
+![Panel styles](screenshots/panel-styles.png)
+
+## Features
+
+- **The Digital Clock's popup**: the month, year and decade calendar, plus the
+  list of the selected day's events. It uses the same event sources as the
+  clock: Holidays, your PIM calendars (KOrganizer / Merkuro, Google, CalDAV,
+  …), Astronomical events and alternate calendars. Each source has its own
+  settings page.
+- **Add…** opens KOrganizer or Merkuro, if you have one installed.
+- **Five panel styles**
+  - Text, one line: long, short, ISO or a custom date format
+  - Text, two lines: separate formats for the top and bottom lines
+  - Calendar page: a small tear-off page with the day number
+  - Calendar page with text
+  - Icon with text: pick any icon
+- Text size, custom font, bold and italic, custom text colour, and a custom
+  accent colour for the calendar page.
+- An optional **dot when today has events**. The tooltip shows the week number
+  and today's events.
+- Pin the popup open, show week numbers, and choose the first day of the week.
+- The date updates at midnight, after resume from suspend, and when the time
+  zone changes.
+- Works with panel-theming widgets such as Panel Colorizer.
+
+## Install
+
+**From the KDE Store**: right-click the panel → *Add or Manage Widgets…* →
+*Get New Widgets…* → *Download New Plasma Widgets*, then search for "Just Date".
+
+**From a `.plasmoid` file**: *Get New Widgets…* → *Install Widget From Local
+File…*, or run:
+
+```bash
+kpackagetool6 -t Plasma/Applet -i just-date-1.0.0.plasmoid
+```
+
+**From this repository**:
+
+```bash
+git clone https://github.com/MakrisJr/plasma-just-date.git
+cd plasma-just-date
+./install.sh
+```
+
+Then right-click the panel → *Add or Manage Widgets…*, and drag **Just Date**
+onto the panel.
+
+## Settings
+
+| Page | What it has |
+|---|---|
+| Appearance | Panel style, date formats, icon, size, font, colours, event dot |
+| Calendar | Week numbers, first day of week, which event sources to use |
+| Holidays, Calendar Events, … | One page per enabled event source (holiday regions, which PIM calendars) |
+
+Custom formats use Qt date codes: `d`/`dd` day, `ddd`/`dddd` weekday,
+`M`/`MM`/`MMM`/`MMMM` month, `yy`/`yyyy` year. For example, `ddd d MMM` gives
+"Thu 3 Dec". See the full list in the
+[Qt documentation](https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method).
+
+## Development
+
+See [DEVELOPMENT.md](DEVELOPMENT.md) for the code layout, testing changes and releasing.
+
+Tested on Plasma 6.6.
+
+## License
+
+GPL-3.0. `CalendarView.qml`, `configCalendar.qml` and `config.qml` are adapted
+from the Digital Clock widget in KDE's
+[plasma-workspace](https://invent.kde.org/plasma/plasma-workspace) and keep
+their original copyright and SPDX headers.

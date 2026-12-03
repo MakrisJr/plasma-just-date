@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "MakrisJr"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "Shows today's date on the panel, with the calendar and events popup of the Digital Clock, but no clock",
+        "Icon": "office-calendar",
+        "Id": "io.github.makrisjr.justdate",
+        "License": "GPL-3.0",
+        "Name": "Just Date",
+        "Version": "1.0.0",
+        "Website": "https://github.com/MakrisJr/plasma-just-date"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.date"
+    ]
+}
