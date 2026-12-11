@@ -16,7 +16,8 @@ Clicking it opens the same calendar and events popup as Plasma's Digital Clock.
 - **Sync** asks Akonadi (the service behind KOrganizer, Merkuro and the PIM
   calendar source) to fetch all your calendars now, so new events show up
   without waiting for the next scheduled sync. A spinner shows while it runs,
-  and a warning icon if it failed. It needs `qdbus6` (or `qdbus-qt6` / `qdbus`)
+  and a warning icon if it failed. Hover over it to see when you last synced
+  from the button (Akonadi's own scheduled syncs aren't counted). It needs `qdbus6` (or `qdbus-qt6` / `qdbus`)
   and only appears when the PIM calendar source is enabled. How often Akonadi
   syncs on its own is set per account, not by this widget.
 - **Five panel styles**

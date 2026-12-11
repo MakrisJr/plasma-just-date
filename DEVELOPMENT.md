@@ -55,6 +55,11 @@ To release a new version, bump `Version` in `package/metadata.json`, run
   calendar sources, 2 Akonadi or `qdbus` missing, 3 a source reported an error;
   the script's stderr becomes the button's tooltip. The script is started as
   `sh <path>`, so it needs no exec bit.
+- The tooltip's "Last synced from here" time is the widget's own record: when
+  the script exits with 0, `CalendarView.qml` stores the time in the
+  `lastSyncTime` config entry (ISO 8601, so it survives restarts). Akonadi keeps
+  no last-sync time, and the syncs it schedules by itself can't be seen from the
+  widget, so syncs started elsewhere don't update it.
 - Panel Colorizer and similar widgets recolour any item that has `text` and
   `color` properties. The calendar page therefore draws its number on a
   `Canvas` with differently named properties.
