@@ -220,7 +220,7 @@ PlasmaExtras.Representation {
                         function lastSyncText(): string {
                             const last = calendar.lastSyncTime;
                             if (last === null) {
-                                return i18nc("@info:tooltip", "Not synced from here yet");
+                                return i18nc("@info:tooltip", "Not synced yet");
                             }
                             const when = last.toDateString() === now.toDateString()
                                 ? last.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
@@ -236,7 +236,7 @@ PlasmaExtras.Representation {
                             } else {
                                 ago = i18np("%1 day ago", "%1 days ago", Math.floor(minutes / (24 * 60)));
                             }
-                            return i18nc("@info:tooltip %1 is a time, %2 is how long ago", "Last synced from here: %1 (%2)", when, ago);
+                            return i18nc("@info:tooltip %1 is a time, %2 is how long ago", "Last synced: %1 (%2)", when, ago);
                         }
 
                         Timer {

@@ -66,7 +66,7 @@ To release a new version, bump `Version` in `package/metadata.json`, run
   address itself. An all-day event's end date is taken as its last day (what
   KDE's calendar library reports), except a midnight-to-midnight 24 hours, which
   counts as one day.
-- The tooltip's "Last synced from here" time is the widget's own record: when
+- The tooltip's "Last synced" time is the widget's own record: when
   the script exits with 0, `CalendarView.qml` stores the time in the
   `lastSyncTime` config entry (ISO 8601, so it survives restarts). Akonadi keeps
   no last-sync time, and the syncs it schedules by itself can't be seen from the
