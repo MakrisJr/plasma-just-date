@@ -17,6 +17,8 @@ package/                     the widget itself (what gets installed)
   contents/ui/configAppearance.qml, configCalendar.qml   settings pages
 build.sh                     makes dist/just-date-<version>.plasmoid
 install.sh                   installs or upgrades from this checkout
+tools/make_screenshots.py    regenerates the images in screenshots/
+screenshots/                 the README and KDE Store images
 ```
 
 ## Testing changes
@@ -33,6 +35,36 @@ window with `plasmawindowed io.github.makrisjr.justdate`. It opens the panel
 view, so to see the popup use a throwaway copy of `package/` with another `Id`
 (and a folder of the same name) and `preferredRepresentation: fullRepresentation`
 in `main.qml`, then point `XDG_DATA_DIRS` at its `plasma/plasmoids/` parent.
+
+## Screenshots
+
+The images in `screenshots/` are generated, so they can be redone whenever the
+look changes:
+
+```bash
+python3 tools/make_screenshots.py            # light and dark
+python3 tools/make_screenshots.py --themes light
+```
+
+It needs `plasmawindowed`, Python with Pillow, and the Breeze colour schemes
+and Plasma themes. The script copies `package/` to a temporary folder and
+patches the copy into a demo: made-up events, a fixed date (Thursday, 3
+December 2026), only the Holidays calendar source (the PIM source is off, so
+none of your real events can appear), and the stock Breeze Light and Dark
+colours through a temporary `XDG_CONFIG_HOME`. The agenda is filled directly
+with the made-up events. Plasma's calendar plugins can't be fed events from QML,
+so the dots the month grid shows over days with events are added by the script:
+one per event, up to five a day, in the event's calendar colour, laid out like
+the grid's own (4 px dots, 4 px apart, centred; the size and the place are read
+from a dot the grid drew for a holiday). It runs the copy headless
+(`QT_QPA_PLATFORM=offscreen`), where the widget saves renders of its own
+scene (`grabToImage`, at 2x). Pillow then adds the rounded corners and the
+shadow, and puts the details popup and the Sync tooltip over their popups. It
+never touches the installed widget or your Plasma config. If the widget's code
+changes in a way that breaks one of the script's patches, it stops and says
+which one.
+
+Light images have the plain name (`popup.png`), dark ones end in `-dark`.
 
 ## Releasing
 
@@ -88,9 +120,19 @@ To release a new version, bump `Version` in `package/metadata.json`, run
 > holidays, your KOrganizer/Merkuro/Google/CalDAV events, astronomical events,
 > week numbers and pinning.
 >
+> Click an event to see its full details, with clickable links in the
+> description, and press Sync to fetch your calendars right away instead of
+> waiting for the next scheduled sync.
+>
 > Five panel styles: one-line text, two-line text, a tear-off calendar page,
 > page + text, and icon + text. Custom date formats, font, size and colours,
 > and an optional dot when today has events.
 
-**Screenshots to upload:** `screenshots/panel-styles.png`, plus a screenshot
-of the open popup and one of the Appearance settings page.
+**Screenshots to upload**, in this order (the first one is the main picture):
+`screenshots/popup.png`, `screenshots/event-details.png`,
+`screenshots/sync.png`, `screenshots/panel-styles.png`,
+`screenshots/settings.png`. The README only uses `popup`, `panel-styles` and
+`settings` (each in light and dark, switched with a `<picture>` tag);
+`event-details` and `sync` are just for the store, and the `-dark` versions can
+be added there too if it allows more images. Regenerate them with
+`tools/make_screenshots.py` (see Screenshots above).

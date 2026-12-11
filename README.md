@@ -3,7 +3,13 @@
 A KDE Plasma 6 widget that shows **today's date on the panel, without a clock**.
 Clicking it opens the same calendar and events popup as Plasma's Digital Clock.
 
-![Panel styles](screenshots/panel-styles.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="screenshots/popup-dark.png">
+    <img src="screenshots/popup.png" width="800"
+         alt="The Just Date popup: the day's events on the left with Sync and Add buttons, the month calendar on the right">
+  </picture>
+</p>
 
 ## Features
 
@@ -32,6 +38,15 @@ Clicking it opens the same calendar and events popup as Plasma's Digital Clock.
   - Calendar page: a small tear-off page with the day number
   - Calendar page with text
   - Icon with text: pick any icon
+
+  <p align="center">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="screenshots/panel-styles-dark.png">
+      <img src="screenshots/panel-styles.png" width="640"
+           alt="The five panel styles: one-line text, two-line text, calendar page, calendar page with text, icon with text">
+    </picture>
+  </p>
+
 - Text size, custom font, bold and italic, custom text colour, and a custom
   accent colour for the calendar page.
 - An optional **dot when today has events**. The tooltip shows the week number
@@ -71,6 +86,14 @@ onto the panel.
 | Appearance | Panel style, date formats, icon, size, font, colours, event dot |
 | Calendar | Week numbers, first day of week, which event sources to use |
 | Holidays, Calendar Events, … | One page per enabled event source (holiday regions, which PIM calendars) |
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="screenshots/settings-dark.png">
+    <img src="screenshots/settings.png" width="480"
+         alt="The Appearance settings page: panel style, date format, size, font, colours and the event dot">
+  </picture>
+</p>
 
 Custom formats use Qt date codes: `d`/`dd` day, `ddd`/`dddd` weekday,
 `M`/`MM`/`MMM`/`MMMM` month, `yy`/`yyyy` year. For example, `ddd d MMM` gives
