@@ -65,6 +65,7 @@ PlasmaExtras.Representation {
 
         function onExpandedChanged() {
             // clear all the selections when the plasmoid is showing/hiding
+            detailsPopup.close();
             monthView.resetToToday();
         }
     }
@@ -319,6 +320,7 @@ PlasmaExtras.Representation {
                 target: monthView
 
                 function onCurrentDateChanged() {
+                    detailsPopup.close();
                     agenda.updateEventsForCurrentDate();
                 }
             }
@@ -342,6 +344,11 @@ PlasmaExtras.Representation {
 
                 font: Kirigami.Theme.defaultFont
                 text: timeString.length > dateString.length ? timeString : dateString
+            }
+
+            // Opens when an event is clicked
+            EventDetailsPopup {
+                id: detailsPopup
             }
 
             PlasmaComponents.ScrollView {
@@ -383,6 +390,9 @@ PlasmaExtras.Representation {
                         hoverEnabled: true
                         highlighted: ListView.isCurrentItem
                         Accessible.description: modelData.description
+
+                        onClicked: detailsPopup.show(modelData)
+
                         readonly property bool hasTime: {
                             // Explicitly all-day event
                             if (modelData.isAllDay) {
@@ -410,7 +420,7 @@ PlasmaExtras.Representation {
 
                         PlasmaComponents.ToolTip {
                             text: eventItem.modelData.description
-                            visible: text !== "" && eventItem.hovered
+                            visible: text !== "" && eventItem.hovered && !detailsPopup.opened
                         }
 
                         contentItem: GridLayout {

@@ -11,6 +11,7 @@ package/                     the widget itself (what gets installed)
   contents/ui/CompactDate.qml   what sits on the panel (the five styles)
   contents/ui/CalendarPage.qml  the tear-off page drawing
   contents/ui/CalendarView.qml  the popup (adapted from the Digital Clock)
+  contents/ui/EventDetailsPopup.qml   the details popup shown when an agenda event is clicked
   contents/ui/CalendarSyncHelper.qml  runs the sync script for the Sync button
   contents/scripts/sync-calendars.sh  asks Akonadi to sync every calendar source
   contents/ui/configAppearance.qml, configCalendar.qml   settings pages
@@ -55,6 +56,16 @@ To release a new version, bump `Version` in `package/metadata.json`, run
   calendar sources, 2 Akonadi or `qdbus` missing, 3 a source reported an error;
   the script's stderr becomes the button's tooltip. The script is started as
   `sh <path>`, so it needs no exec bit.
+- Clicking an agenda event opens `EventDetailsPopup.qml`, a plain `Popup` inside
+  the agenda column. Plasma's event data (`EventDataDecorator`) has only title,
+  start, end, all-day flag, description, colour and type: no id, so there is no
+  way to open the event in Merkuro (its D-Bus method `showIncidenceByUid` needs
+  the UID). The popup copies the event when it opens, so rebuilding the agenda
+  list doesn't break it. Descriptions are escaped, and only `http(s)` addresses
+  become links; each link carries an index into a list of addresses, never the
+  address itself. An all-day event's end date is taken as its last day (what
+  KDE's calendar library reports), except a midnight-to-midnight 24 hours, which
+  counts as one day.
 - The tooltip's "Last synced from here" time is the widget's own record: when
   the script exits with 0, `CalendarView.qml` stores the time in the
   `lastSyncTime` config entry (ISO 8601, so it survives restarts). Akonadi keeps

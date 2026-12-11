@@ -12,6 +12,10 @@ Clicking it opens the same calendar and events popup as Plasma's Digital Clock.
   clock: Holidays, your PIM calendars (KOrganizer / Merkuro, Google, CalDAV,
   …), Astronomical events and alternate calendars. Each source has its own
   settings page.
+- **Click an event** to see its details: the full title, the date and time, and
+  the whole description, with web links (meeting invites, for example) that you
+  can click. It can't open the event in KOrganizer or Merkuro, because Plasma
+  doesn't tell widgets which event is which.
 - **Add…** opens KOrganizer or Merkuro, if you have one installed.
 - **Sync** asks Akonadi (the service behind KOrganizer, Merkuro and the PIM
   calendar source) to fetch all your calendars now, so new events show up
