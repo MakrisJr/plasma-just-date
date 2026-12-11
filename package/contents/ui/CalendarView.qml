@@ -80,6 +80,34 @@ PlasmaExtras.Representation {
         readonly property bool available: status === Loader.Ready && item !== null && item.calendarInstalled
     }
 
+    // "Sync" asks Akonadi to fetch every calendar source now. Akonadi's own
+    // schedule (set per account) decides how stale the agenda can get; this is
+    // the manual override. The helper needs Plasma5Support, so it is loaded
+    // separately too: without it the button hides.
+    readonly property bool pimEventsEnabled: Plasmoid.configuration.enabledCalendarPlugins.indexOf("pimevents") > -1
+    Loader {
+        id: calendarSync
+        source: "CalendarSyncHelper.qml"
+        readonly property bool available: status === Loader.Ready && item !== null
+    }
+
+    // When the button last finished a sync, shown in its tooltip. Akonadi keeps
+    // no such time itself, and the scheduled syncs it runs on its own can't be
+    // seen from here, so this only covers syncs started from the button.
+    readonly property var lastSyncTime: Plasmoid.configuration.lastSyncTime.length > 0
+        ? new Date(Plasmoid.configuration.lastSyncTime)
+        : null
+
+    Connections {
+        target: calendarSync.item
+
+        function onFinished(ok: bool) {
+            if (ok) {
+                Plasmoid.configuration.lastSyncTime = new Date().toISOString();
+            }
+        }
+    }
+
     // Having this in place helps preserving top margins for Pin and Configure
     // buttons somehow. Actual headers are spread across leading and trailing
     // columns.
@@ -156,6 +184,86 @@ PlasmaExtras.Representation {
                         textFormat: Text.PlainText
                         maximumLineCount: 1
                         elide: Text.ElideRight
+                    }
+                    PlasmaComponents.BusyIndicator {
+                        Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+                        Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+
+                        running: syncButton.syncing
+                        visible: running
+                    }
+                    PlasmaComponents.ToolButton {
+                        id: syncButton
+
+                        readonly property bool syncing: calendarSync.available && calendarSync.item.syncing
+                        readonly property bool failed: calendarSync.available && calendarSync.item.failed
+
+                        visible: agenda.visible && calendarSync.available && calendar.pimEventsEnabled
+                        enabled: !syncing
+                        text: i18nc("@action:button Sync calendars now", "Sync")
+                        icon.name: failed ? "dialog-warning" : "view-refresh"
+
+                        Accessible.description: i18nc("@info:tooltip", "Sync your calendars now")
+                        KeyNavigation.down: KeyNavigation.tab
+                        KeyNavigation.right: addEventButton.visible ? addEventButton : monthView.viewHeader.tabBar
+                        KeyNavigation.tab: addEventButton.visible
+                            ? addEventButton
+                            : (calendar.showAgenda && eventsList.count ? eventsList : monthView)
+
+                        onClicked: calendarSync.item.syncNow()
+
+                        // "Now" for the relative time in the tooltip; refreshed
+                        // each time the tooltip opens and while it stays open.
+                        property var now: new Date()
+
+                        function lastSyncText(): string {
+                            const last = calendar.lastSyncTime;
+                            if (last === null) {
+                                return i18nc("@info:tooltip", "Not synced from here yet");
+                            }
+                            const when = last.toDateString() === now.toDateString()
+                                ? last.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
+                                : last.toLocaleString(Qt.locale(), Locale.ShortFormat);
+                            const minutes = Math.max(0, Math.floor((now - last) / 60000));
+                            let ago;
+                            if (minutes < 1) {
+                                ago = i18nc("@info:tooltip", "just now");
+                            } else if (minutes < 60) {
+                                ago = i18np("%1 minute ago", "%1 minutes ago", minutes);
+                            } else if (minutes < 24 * 60) {
+                                ago = i18np("%1 hour ago", "%1 hours ago", Math.floor(minutes / 60));
+                            } else {
+                                ago = i18np("%1 day ago", "%1 days ago", Math.floor(minutes / (24 * 60)));
+                            }
+                            return i18nc("@info:tooltip %1 is a time, %2 is how long ago", "Last synced from here: %1 (%2)", when, ago);
+                        }
+
+                        Timer {
+                            interval: 30000
+                            repeat: true
+                            running: syncTip.visible
+                            onTriggered: syncButton.now = new Date()
+                        }
+
+                        PlasmaComponents.ToolTip {
+                            id: syncTip
+
+                            text: {
+                                let headline = i18nc("@info:tooltip", "Sync your calendars now");
+                                if (syncButton.failed) {
+                                    const reason = calendarSync.item.errorText;
+                                    headline = reason.length > 0
+                                        ? i18nc("@info:tooltip %1 is the reason", "Sync failed: %1", reason)
+                                        : i18nc("@info:tooltip", "Sync failed");
+                                }
+                                return headline + "\n" + syncButton.lastSyncText();
+                            }
+                            visible: syncButton.hovered
+
+                            onVisibleChanged: if (visible) {
+                                syncButton.now = new Date();
+                            }
+                        }
                     }
                     PlasmaComponents.ToolButton {
                         id: addEventButton
@@ -460,7 +568,9 @@ PlasmaExtras.Representation {
             eventButton: addEventButton
 
             KeyNavigation.left: KeyNavigation.tab
-            KeyNavigation.tab: addEventButton.visible ? addEventButton : addEventButton.KeyNavigation.down
+            KeyNavigation.tab: syncButton.visible
+                ? syncButton
+                : (addEventButton.visible ? addEventButton : addEventButton.KeyNavigation.down)
             Keys.onUpPressed: event => {
                 viewHeader.tabBar.currentItem.forceActiveFocus(Qt.BacktabFocusReason);
             }

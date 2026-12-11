@@ -85,6 +85,10 @@
       <label>Calendar event plugins that supply events.</label>
       <default>holidaysevents,pimevents</default>
     </entry>
+    <entry name="lastSyncTime" type="String">
+      <label>When the Sync button last finished successfully (ISO 8601), empty if never. Written by the widget, not a setting.</label>
+      <default></default>
+    </entry>
     <entry name="pin" type="Bool">
       <label>Keep the popup open when another window is activated.</label>
       <default>false</default>

@@ -11,6 +11,8 @@ package/                     the widget itself (what gets installed)
   contents/ui/CompactDate.qml   what sits on the panel (the five styles)
   contents/ui/CalendarPage.qml  the tear-off page drawing
   contents/ui/CalendarView.qml  the popup (adapted from the Digital Clock)
+  contents/ui/CalendarSyncHelper.qml  runs the sync script for the Sync button
+  contents/scripts/sync-calendars.sh  asks Akonadi to sync every calendar source
   contents/ui/configAppearance.qml, configCalendar.qml   settings pages
 build.sh                     makes dist/just-date-<version>.plasmoid
 install.sh                   installs or upgrades from this checkout
@@ -25,6 +27,12 @@ changes:
 systemctl --user restart plasma-plasmashell
 ```
 
+To try the popup without restarting Plasma, run the installed widget in its own
+window with `plasmawindowed io.github.makrisjr.justdate`. It opens the panel
+view, so to see the popup use a throwaway copy of `package/` with another `Id`
+(and a folder of the same name) and `preferredRepresentation: fullRepresentation`
+in `main.qml`, then point `XDG_DATA_DIRS` at its `plasma/plasmoids/` parent.
+
 ## Releasing
 
 To release a new version, bump `Version` in `package/metadata.json`, run
@@ -38,6 +46,15 @@ To release a new version, bump `Version` in `package/metadata.json`, run
 - The **Add…** button uses the Digital Clock's private helper. It is loaded
   through a `Loader` (`CalendarAppLauncher.qml`), so if a future Plasma removes
   that helper, only the button disappears.
+- The **Sync** button runs `contents/scripts/sync-calendars.sh` through
+  Plasma5Support's `executable` data engine (`CalendarSyncHelper.qml`, also
+  behind a `Loader`, so the button hides if that module goes away). The script
+  lists Akonadi's agents over D-Bus, keeps the resources that handle
+  `application/x-vnd.akonadi.calendar.event`, calls `agentInstanceSynchronize`
+  on each and waits (up to 60 s) until none is running. Exit codes: 1 no
+  calendar sources, 2 Akonadi or `qdbus` missing, 3 a source reported an error;
+  the script's stderr becomes the button's tooltip. The script is started as
+  `sh <path>`, so it needs no exec bit.
 - Panel Colorizer and similar widgets recolour any item that has `text` and
   `color` properties. The calendar page therefore draws its number on a
   `Canvas` with differently named properties.
